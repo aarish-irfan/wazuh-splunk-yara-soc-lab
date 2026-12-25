@@ -1,0 +1,18 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Credentials, secrets & environment files
+.env
+*.pem
+*.key
+*.p12
+
+# Large raw lab artifacts / packet captures / logs
+*.pcap
+*.pcapng
+*.log
+*.json.gz
+*.deb
