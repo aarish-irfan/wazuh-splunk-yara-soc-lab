@@ -21,7 +21,7 @@ An end-to-end Security Operations Center (SOC) home lab demonstrating endpoint t
 ```
 
 
-📄 **Full Lab Report:** [YARA_Wazuh_Integration.pdf](report/Custom%20YARA%20Rule%20%2B%20Wazuh%20Integration.pdf)
+📄 **Full Lab Report:** [Wazuh-to-Splunk SOC Monitoring.pdf](Wazuh-to-Splunk%20SOC%20Monitoring%20Lab%20Manual.pdf)
 
 
 ## 👤 Author
