@@ -1,0 +1,422 @@
+{
+    "title": "Wazuh SOC Monitoring - Live Detections",
+    "description": "Wazuh-to-Splunk SOC Pipeline | SSH Brute-Force & Custom YARA Detections",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "0,",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_Q4hDGtBl": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_P4N1zxBp"
+            },
+            "options": {
+                "majorColor": "#58A6FF",
+                "majorFontSize": 48
+            },
+            "title": "Total Alerts",
+            "type": "splunk.singlevalue"
+        },
+        "viz_4gTUTL43": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_qZ4SvOr0"
+            },
+            "options": {
+                "majorColor": "#DC4E41",
+                "majorFontSize": 48
+            },
+            "title": "High / Critical (Level ≥ 10)",
+            "type": "splunk.singlevalue"
+        },
+        "viz_SrsYPrqR": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_ZvNG2H9P"
+            },
+            "options": {
+                "majorColor": "#F1813F",
+                "majorFontSize": 48
+            },
+            "title": "YARA Rule Matches",
+            "type": "splunk.singlevalue"
+        },
+        "viz_qdOx24KD": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_sT6N9est"
+            },
+            "options": {
+                "majorColor": "#F8BE34",
+                "majorFontSize": 48
+            },
+            "title": "SSH Brute-Force Events",
+            "type": "splunk.singlevalue"
+        },
+        "viz_6I4Ii9aV": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_9jQ8meq4"
+            },
+            "options": {
+                "legendDisplay": "right",
+                "seriesColorsByField": {
+                    "Critical (12+)": "#DC4E41",
+                    "High (10-11)": "#F1813F",
+                    "Low (0-6)": "#3A9BDC",
+                    "Medium (7-9)": "#F8BE34"
+                },
+                "stackMode": "stacked"
+            },
+            "title": "Alert Volume Over Time by Severity",
+            "type": "splunk.column"
+        },
+        "viz_n3eDywsN": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_VrDJUDLY"
+            },
+            "options": {
+                "legendDisplay": "off",
+                "seriesColors": [
+                    "#58A6FF"
+                ]
+            },
+            "title": "Top Triggered Wazuh Rules",
+            "type": "splunk.bar"
+        },
+        "viz_KnEsLzyq": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "context": {},
+            "dataSources": {
+                "primary": "ds_TLwIU4Mo"
+            },
+            "options": {},
+            "showLastUpdated": false,
+            "showProgressBar": true,
+            "title": "Top Attacker Source IPs",
+            "type": "splunk.table"
+        },
+        "viz_cUgaO3kh": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_0GL7jmul"
+            },
+            "options": {
+                "seriesColors": [
+                    "#2FB380",
+                    "#3A9BDC",
+                    "#F1813F"
+                ],
+                "showDonutHole": true
+            },
+            "title": "Alerts by Wazuh Agent",
+            "type": "splunk.pie"
+        },
+        "viz_SjWmmQyb": {
+            "containerOptions": {
+                "title": {
+                    "color": "#C3CBD4"
+                }
+            },
+            "context": {
+                "rule_levelColumnFormatEditorConfig": {
+                    "number": {
+                        "thousandSeparated": false,
+                        "unitPosition": "after"
+                    }
+                },
+                "rule_levelRowBackgroundColorsEditorConfig": [
+                    {
+                        "to": 0,
+                        "value": "transparent"
+                    },
+                    {
+                        "from": 0,
+                        "to": 7,
+                        "value": "#3a9bdc"
+                    },
+                    {
+                        "from": 7,
+                        "to": 10,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 10,
+                        "to": 12,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 12,
+                        "value": "#dc4e41"
+                    }
+                ],
+                "rule_levelRowColorsEditorConfig": [
+                    "#ffffff"
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_NXpoyngl"
+            },
+            "options": {
+                "columnFormat": {
+                    "rule.level": {
+                        "align": "center",
+                        "data": "> table | seriesByName(\"rule.level\") | formatByType(rule_levelColumnFormatEditorConfig)",
+                        "headerAlign": "auto",
+                        "rowBackgroundColors": "> table | seriesByName('rule.level') | rangeValue(rule_levelRowBackgroundColorsEditorConfig)",
+                        "rowColors": "> table | seriesByName('rule.level') | pick(rule_levelRowColorsEditorConfig)",
+                        "textOverflow": "break-word"
+                    }
+                },
+                "count": 10
+            },
+            "title": "High-Priority Security Detections",
+            "type": "splunk.table"
+        }
+    },
+    "dataSources": {
+        "ds_0GL7jmul": {
+            "name": "ds_alerts_by_agent",
+            "options": {
+                "query": "index=\"wazuh-alerts\" rule.id!=\"5402\"\n| stats count by agent.name\n| sort - count"
+            },
+            "type": "ds.search"
+        },
+        "ds_9jQ8meq4": {
+            "name": "ds_severity_timeline",
+            "options": {
+                "query": "index=\"wazuh-alerts\" rule.id!=\"5402\"\n| eval severity=case(tonumber('rule.level')>=12, \"Critical (12+)\", tonumber('rule.level')>=10, \"High (10-11)\", tonumber('rule.level')>=7, \"Medium (7-9)\", true(), \"Low (0-6)\")\n| timechart span=1h count by severity"
+            },
+            "type": "ds.search"
+        },
+        "ds_NXpoyngl": {
+            "name": "ds_priority_detections",
+            "options": {
+                "query": "index=\"wazuh-alerts\" (data.yara_rule=* OR rule.id=\"100081\" OR rule.id=\"100301\" OR rule.id=\"5712\" OR rule.id=\"5710\" OR rule.id=\"5503\")\n| eval sort_level=tonumber('rule.level')\n| sort - sort_level, - _time\n| table _time, agent.name, data.srcip, data.srcuser, data.yara_rule, rule.id, rule.level, rule.description\n| head 15"
+            },
+            "type": "ds.search"
+        },
+        "ds_P4N1zxBp": {
+            "name": "ds_total_alerts",
+            "options": {
+                "query": "index=\"wazuh-alerts\" | stats count"
+            },
+            "type": "ds.search"
+        },
+        "ds_TLwIU4Mo": {
+            "name": "ds_top_srcips",
+            "options": {
+                "query": "index=\"wazuh-alerts\" data.srcip=*\n| stats count as alerts by data.srcip\n| sort - alerts\n| head 10"
+            },
+            "type": "ds.search"
+        },
+        "ds_VrDJUDLY": {
+            "name": "ds_top_rules",
+            "options": {
+                "query": "index=\"wazuh-alerts\" rule.id!=\"5402\"\n| eval rule_label='rule.id'.\" | \".substr('rule.description', 1, 42)\n| stats count by rule_label\n| sort - count\n| head 8"
+            },
+            "type": "ds.search"
+        },
+        "ds_ZvNG2H9P": {
+            "name": "ds_yara_hits",
+            "options": {
+                "query": "index=\"wazuh-alerts\" (rule.id=\"100081\" OR data.yara_rule=*) | stats count"
+            },
+            "type": "ds.search"
+        },
+        "ds_qZ4SvOr0": {
+            "name": "ds_high_critical",
+            "options": {
+                "query": "index=\"wazuh-alerts\" | where tonumber('rule.level')>=10 | stats count"
+            },
+            "type": "ds.search"
+        },
+        "ds_sT6N9est": {
+            "name": "ds_ssh_bruteforce",
+            "options": {
+                "query": "index=\"wazuh-alerts\" (rule.id=\"5712\" OR rule.id=\"5710\") | stats count"
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 820,
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_Q4hDGtBl",
+                        "position": {
+                            "h": 135,
+                            "w": 360,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_4gTUTL43",
+                        "position": {
+                            "h": 135,
+                            "w": 360,
+                            "x": 360,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_SrsYPrqR",
+                        "position": {
+                            "h": 135,
+                            "w": 360,
+                            "x": 720,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_qdOx24KD",
+                        "position": {
+                            "h": 135,
+                            "w": 360,
+                            "x": 1080,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_6I4Ii9aV",
+                        "position": {
+                            "h": 240,
+                            "w": 720,
+                            "x": 0,
+                            "y": 135
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_n3eDywsN",
+                        "position": {
+                            "h": 240,
+                            "w": 720,
+                            "x": 720,
+                            "y": 135
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_KnEsLzyq",
+                        "position": {
+                            "h": 205,
+                            "w": 720,
+                            "x": 0,
+                            "y": 375
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_cUgaO3kh",
+                        "position": {
+                            "h": 205,
+                            "w": 720,
+                            "x": 720,
+                            "y": 375
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_SjWmmQyb",
+                        "position": {
+                            "h": 240,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 580
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "SOC Overview",
+                    "layoutId": "layout_1"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,46 @@
+/*
+ * Wazuh-to-Splunk SOC Monitoring Lab — Dashboard SPL Queries
+ * Index: wazuh-alerts | Global Time Range: All time
+ */
+
+/* Panel 1: Total Alerts */
+index="wazuh-alerts" | stats count
+
+/* Panel 2: High / Critical Alerts (Level >= 10) */
+index="wazuh-alerts" | where tonumber('rule.level')>=10 | stats count
+
+/* Panel 3: YARA Rule Matches */
+index="wazuh-alerts" (rule.id="100081" OR data.yara_rule=*) | stats count
+
+/* Panel 4: SSH Brute-Force & Failed Login Events */
+index="wazuh-alerts" (rule.id="5712" OR rule.id="5710") | stats count
+
+/* Panel 5: Alert Volume Over Time by Severity (Stacked Column) */
+index="wazuh-alerts" rule.id!="5402"
+| eval severity=case(tonumber('rule.level')>=12, "Critical (12+)", tonumber('rule.level')>=10, "High (10-11)", tonumber('rule.level')>=7, "Medium (7-9)", true(), "Low (0-6)")
+| timechart span=1h count by severity
+
+/* Panel 6: Top Triggered Wazuh Rules (Horizontal Bar) */
+index="wazuh-alerts" rule.id!="5402"
+| eval rule_label='rule.id'." | ".substr('rule.description', 1, 42)
+| stats count by rule_label
+| sort - count
+| head 8
+
+/* Panel 7: Top Attacker Source IPs (Horizontal Bar) */
+index="wazuh-alerts" data.srcip=*
+| stats count as alerts by data.srcip
+| sort - alerts
+| head 10
+
+/* Panel 8: Alerts by Wazuh Agent (Donut Chart) */
+index="wazuh-alerts" rule.id!="5402"
+| stats count by agent.name
+| sort - count
+
+/* Panel 9: High-Priority Security Detections (Table) */
+index="wazuh-alerts" (data.yara_rule=* OR rule.id="100081" OR rule.id="100301" OR rule.id="5712" OR rule.id="5710" OR rule.id="5503")
+| eval sort_level=tonumber('rule.level')
+| sort - sort_level, - _time
+| table _time, agent.name, data.srcip, data.srcuser, data.yara_rule, rule.id, rule.level, rule.description
+| head 15
